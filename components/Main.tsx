@@ -167,13 +167,13 @@ function Support() {
     return (
         <section className="wrap split support" id="formats">
             <div>
-                <h2>Before you start.</h2>
+                <h2>Inside Schist 1.0</h2>
                 <p>
-                    These screenshots show the desktop build in development for v1. The latest
-                    public release has a smaller toolset.
+                    Keep photos and layouts in one gallery. Double-click a photo to adjust it
+                    or a design to open its pages.
                 </p>
-                <a className="under" href={releases}>
-                    Read the release notes ↗
+                <a className="under" href={releases + "/tag/v1.0.0"}>
+                    Read the 1.0 release notes ↗
                 </a>
             </div>
             <div>
@@ -196,7 +196,7 @@ function Support() {
                 <details>
                     <summary>Can I work with InDesign layouts?</summary>
                     <p>
-                        In the v1 preview, choose New File → Design to create a layout. Place photos
+                        Choose New File → Design to create a layout. Place photos
                         in frames and flow text across pages. Open and save IDML files, or import
                         supported parts of an INDD file and save an IDML copy. Check fonts, linked
                         artwork and text flow. INDD export is unavailable.
