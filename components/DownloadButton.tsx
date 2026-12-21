@@ -5,6 +5,7 @@ export const releases = "https://github.com/Infrawrench/schist/releases";
 const script = jsMinify`
 (() => {
     const button = document.querySelector("#download");
+    const quick = document.querySelector("#quick-download");
     const label = document.querySelector("#download-label");
     const linux = document.querySelector("#linux-download-modal");
     const ua = navigator.userAgent;
@@ -13,12 +14,15 @@ const script = jsMinify`
     if (!platform) return;
     if (platform === "macOS") {
         button.href = "${releases}/latest/download/Schist.dmg";
+        quick.href = button.href;
         label.textContent = "Download for macOS";
     }
     if (platform === "Linux") {
         label.textContent = "Download for Linux";
-        button.setAttribute("aria-haspopup","dialog");
-        button.addEventListener("click",e=>{ e.preventDefault(); linux.showModal(); });
+        for (const trigger of [button, quick]) {
+            trigger.setAttribute("aria-haspopup","dialog");
+            trigger.addEventListener("click",e=>{ e.preventDefault(); linux.showModal(); });
+        }
         linux.addEventListener("click",e=>{
             if(e.target !== linux) return;
             const rect = linux.getBoundingClientRect();
@@ -33,7 +37,7 @@ const script = jsMinify`
             const href = file => "${releases}/download/"+data.tag_name+"/"+encodeURIComponent(file);
             const setup = "Schist-"+version+"-setup.exe";
             if(platform === "Windows" && files.has(setup)){
-                button.href=href(setup);
+                quick.href=button.href=href(setup);
                 label.textContent = "Download for Windows";
             }
             linux.querySelectorAll("[data-file]").forEach(link=>{
@@ -70,8 +74,8 @@ export default function DownloadButton() {
                     </svg>
                     <span id="download-label">Download Schist</span>
                 </a>
-                <a className="button outline" href="#workflow">
-                    Explore tools ↓
+                <a className="button outline" href="https://try.schist.app">
+                    Try the browser editor ↗
                 </a>
             </div>
             <p className="platforms">

@@ -1,179 +1,227 @@
 import Backers from "./Backers";
 import DownloadButton, { releases } from "./DownloadButton";
-import { jsMinify } from "../utils/minifiers";
+import { Hero, TourControls } from "./Tour";
 
-const subjects = {
-    towers: "Three steep rock towers in the Dolomites",
-    water: "A turquoise mountain lake",
-    autumn: "Golden larches reflected in a lake",
-    boat: "A single boat on still water",
-    meadow: "A rocky peak rising above a meadow",
-    forest: "Fir trees beside a mountain lake",
-    ridge: "Sunrise over a jagged ridge",
-    cabins: "Wooden mountain cabins",
-    dusk: "A ridgeline reflected in water at dusk",
-};
-
-function Photo({ name }: { name: keyof typeof subjects }) {
-    return <img src={`/alpine/${name}.jpg`} alt={subjects[name]} />;
-}
-
-function ContactSheet() {
+function Library() {
     return (
-        <div className="sheet" aria-hidden="true">
-            <div className="window">
-                <div className="window-head">
-                    <span>▦</span> Alpine studies <small>09 files</small>
-                </div>
-                <div className="frames">
-                    {(
-                        [
-                            "ridge",
-                            "boat",
-                            "towers",
-                            "water",
-                            "dusk",
-                            "meadow",
-                            "forest",
-                            "cabins",
-                            "autumn",
-                        ] as const
-                    ).map((name) => (
-                        <Photo name={name} key={name} />
-                    ))}
-                </div>
-            </div>
-            <div className="cover">
-                <div className="folio">
-                    FIELD JOURNAL <span>VOL. 01</span>
-                </div>
-                <b>Alta</b>
-                <Photo name="autumn" />
-                <div className="folio">
-                    THE DOLOMITES <span>46° N</span>
-                </div>
-            </div>
-        </div>
+        <section className="wrap features" aria-label="Organize your library">
+            <article>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 7V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7zm0 3h20" />
+                </svg>
+                <h2>Keep your folders.</h2>
+                <p>
+                    Point Schist at a folder on your drive. New photos appear in the gallery without
+                    a second copy or a Cloud account.
+                </p>
+            </article>
+            <article>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                </svg>
+                <h2>Browse by place.</h2>
+                <p>
+                    Remember the lake but forget the date? Open the world map and pick a pin to see
+                    the geotagged photos you took there.
+                </p>
+            </article>
+            <article>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m12 2 3.1 6.5 7.1 1-5.1 5 1.2 7L12 18l-6.3 3.5 1.2-7-5.1-5 7.1-1Z" />
+                </svg>
+                <h2>Make a shortlist.</h2>
+                <p>
+                    Use buckets to group your picks. The same shot can sit in a client selection
+                    and your portfolio without moving the file.
+                </p>
+            </article>
+        </section>
     );
 }
 
-const tools = [
-    {
-        name: "Gallery",
-        title: "Find the frame worth keeping.",
-        text: "Watch folders where they already live. Compare similar shots, flag your picks and collect them in a bucket. A single photo can belong to several buckets without duplicating the original.",
-    },
-    {
-        name: "RAW & layers",
-        title: "Bring out the light.",
-        text: "Adjust white balance and exposure in RAW, then retouch on separate layers. Use masks to keep a change local. Schist saves gallery edits beside the original, so you can return to an earlier version.",
-    },
-    {
-        name: "Design",
-        title: "Give the series a page.",
-        text: "Set up a multi-page document, place photographs in frames and flow text between columns. Define styles once and reuse them across a book, zine or client proof.",
-    },
+function Compare() {
+    return (
+        <section className="wrap split" aria-labelledby="pick-title">
+            <div>
+                <div className="label">Compare</div>
+                <h2 id="pick-title">Which shot would you keep?</h2>
+                <p>
+                    Select two photos and press <kbd>C</kbd> in the gallery. Zoom in on one and the
+                    other follows, so you can check the same detail in both.
+                </p>
+                <p className="hint">Pick a shot here to see it in Photo Development.</p>
+            </div>
+            <div className="pair">
+                <img
+                    src="/tour/pair.webp"
+                    loading="lazy"
+                    alt="Tre Cime di Lavaredo in cool light on the left and at sunset on the right"
+                    width="1230"
+                    height="779"
+                />
+                <a href="/tour/before.webp" data-preview="03 Towers.jpg · Photo Development">
+                    <span>Pick the left ↗</span>
+                </a>
+                <a href="/tour/sunset.webp" data-preview="10 Sunset.jpg · Photo Development">
+                    <span>Pick the right ↗</span>
+                </a>
+            </div>
+        </section>
+    );
+}
+
+function Darkroom() {
+    return (
+        <section className="dark" aria-labelledby="edit-title">
+            <div className="wrap split">
+                <div>
+                    <div className="label">Photo development</div>
+                    <h2 id="edit-title">Bring out the light.</h2>
+                    <p>
+                        Drag across the photo to see how lifting the shadows reveals texture in the
+                        rock. Open the editor and you’ll find the light and color adjustments on
+                        separate layers.
+                    </p>
+                    <a
+                        className="under"
+                        href="/tour/layers.webp"
+                        data-preview="03 Towers.jpg · Light and Hue/Saturation layers"
+                    >
+                        See the layer stack ↗
+                    </a>
+                </div>
+                <figure>
+                    <div className="wipe">
+                        <img
+                            loading="lazy"
+                            src="/tour/before.webp"
+                            alt="Mountain towers in shadow"
+                        />
+                        <img
+                            loading="lazy"
+                            src="/tour/after.webp"
+                            alt="The same photo with brighter shadows and warmer rock"
+                        />
+                        <span aria-hidden="true" />
+                        <input
+                            type="range"
+                            id="split"
+                            defaultValue={45}
+                            min={0}
+                            max={100}
+                            aria-label="Percentage of the original photo visible"
+                        />
+                    </div>
+                    <figcaption>
+                        <span>Original</span>
+                        <span>Edited in Schist</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+    );
+}
+
+const selects = [
+    ["water", "02 Water.jpg", "A turquoise mountain lake"],
+    ["autumn", "04 Autumn.jpg", "Autumn trees reflected in a lake"],
+    ["dusk", "09 Dusk.jpg", "The last light on a mountain lake"],
 ];
 
-const demo = jsMinify`
-(() => {
-    const controls = document.querySelector(".tools");
-    const buttons = [...controls.querySelectorAll("button")];
-    const sections = [...document.querySelectorAll(".workflow")];
-    function show(i) {
-        buttons.forEach((btn,n) => btn.setAttribute("aria-pressed",String(i===n)));
-        sections.forEach((section,n) => section.hidden=i!==n);
-    }
-    buttons.forEach((btn,i)=>btn.addEventListener("click",()=>show(i)));
-    show(0);
-    controls.hidden = false;
-    document.querySelector("#show-design").addEventListener("click",()=>show(2));
-    const slider = document.querySelector("#compare");
-    slider.addEventListener("input",()=>slider.parentElement.style.setProperty("--split",slider.value+"%"));
-})();
-`;
-
-function Workflow() {
+function Cloud() {
     return (
-        <section id="workflow" className="wrap block">
-            <div className="section-title">
-                <h2>One shoot, three tools.</h2>
-                <div className="tools" role="group" aria-label="Explore the workflow" hidden>
-                    {tools.map((tool, i) => (
-                        <button type="button" key={tool.name} aria-controls={"tool-" + i}>
-                            {tool.name}
-                        </button>
-                    ))}
-                </div>
+        <section id="cloud" className="wrap split" aria-labelledby="share-title">
+            <div>
+                <div className="label">Schist Cloud · Optional</div>
+                <h2 id="share-title">Share your picks.</h2>
+                <p>
+                    Send a link to a Cloud folder or bucket. Guests can browse filenames and
+                    previews without signing in. Add a photo and it joins the gallery. Stop sharing
+                    to revoke the link.
+                </p>
+                <a className="button primary" href="https://cloud.schist.app">
+                    Open Schist Cloud ↗
+                </a>
             </div>
-            {tools.map((tool, i) => (
-                <article className="workflow" id={"tool-" + i} key={tool.name}>
-                    <div className="detail">
-                        <div className="eyebrow">
-                            0{i + 1} / {tool.name}
-                            {i === 2 ? " · v1 preview" : ""}
-                        </div>
-                        <h3>{tool.title}</h3>
-                        <p>{tool.text}</p>
-                        {i === 1 && <small>Drag the divider to compare two colour treatments.</small>}
-                        {i === 2 && (
-                            <a className="under" href="#formats">
-                                Check layout support ↓
-                            </a>
-                        )}
-                    </div>
-                    {i === 0 && (
-                        <div
-                            className="picks"
-                            role="img"
-                            aria-label="Example selection of three alpine photographs"
-                        >
-                            <Photo name="water" />
-                            <Photo name="towers" />
-                            <Photo name="dusk" />
-                            <span>Alpine studies &nbsp; / &nbsp; Selects</span>
-                            <span>3 picks</span>
-                        </div>
-                    )}
-                    {i === 1 && (
-                        <div className="compare">
-                            <Photo name="forest" />
-                            <Photo name="forest" />
-                            <span aria-hidden="true">↔</span>
-                            <input
-                                type="range"
-                                id="compare"
-                                defaultValue={45}
-                                min="0"
-                                max="100"
-                                aria-label="Compare photo treatments"
-                            />
-                        </div>
-                    )}
-                    {i === 2 && (
-                        <div
-                            className="spread"
-                            role="img"
-                            aria-label="Example two-page magazine layout with a headline, photo frames and a page number"
-                        >
-                            <div>
-                                <span>ALTA &nbsp; / &nbsp; 01</span>
-                                <b>
-                                    The quiet
-                                    <br />
-                                    of the Alps
-                                </b>
-                                <Photo name="ridge" />
-                                <span>First light in the Dolomites</span>
-                            </div>
-                            <div>
-                                <Photo name="boat" />
-                                <span>02 &nbsp; — &nbsp; 03</span>
-                            </div>
-                        </div>
-                    )}
-                </article>
-            ))}
+            <figure className="guest" aria-label="Sample guest gallery">
+                <figcaption>
+                    Alpine lakes <span>3 files · Schist</span>
+                </figcaption>
+                {selects.map(([image, name, alt]) => (
+                    <a
+                        key={image}
+                        href={"/alpine/" + image + ".jpg"}
+                        data-preview={"Alpine lakes · " + name}
+                    >
+                        <img loading="lazy" src={"/alpine/" + image + ".jpg"} alt={alt} />
+                        {name}
+                    </a>
+                ))}
+            </figure>
+        </section>
+    );
+}
+
+function Support() {
+    return (
+        <section className="wrap split support" id="formats">
+            <div>
+                <h2>Before you start.</h2>
+                <p>
+                    These screenshots show the desktop build in development for v1. The latest
+                    public release has a smaller toolset.
+                </p>
+                <a className="under" href={releases}>
+                    Read the release notes ↗
+                </a>
+            </div>
+            <div>
+                <details open>
+                    <summary>What happens to my originals?</summary>
+                    <p>
+                        When you save a gallery edit, Schist stores the layers beside your original
+                        in a separate .schist file. You can return to a previous edit or export a
+                        finished copy.
+                    </p>
+                </details>
+                <details>
+                    <summary>Can I open RAW and Photoshop files?</summary>
+                    <p>
+                        Develop supported camera RAW files and work with PSD layers and masks. Some
+                        effects and complex layers can render differently. Keep your source files
+                        and check important edits in the destination app.
+                    </p>
+                </details>
+                <details>
+                    <summary>Can I work with InDesign layouts?</summary>
+                    <p>
+                        In the v1 preview, choose New File → Design to create a layout. Place photos
+                        in frames and flow text across pages. Open and save IDML files, or import
+                        supported parts of an INDD file and save an IDML copy. Check fonts, linked
+                        artwork and text flow. INDD export is unavailable.
+                    </p>
+                </details>
+                <details>
+                    <summary>Do I need Cloud?</summary>
+                    <p>
+                        You can organize and edit local files without an account. Cloud adds remote
+                        storage and sharing. Anyone with a guest link can see previews, including
+                        future additions. Folder links exclude subfolders. Bucket links follow
+                        membership and smart rules.
+                    </p>
+                </details>
+                <details>
+                    <summary>What works in the browser?</summary>
+                    <p>
+                        <a className="under" href="https://try.schist.app">
+                            Try the browser editor
+                        </a>{" "}
+                        for individual images. Use the desktop app for the full gallery, watched
+                        folders, camera import and supported Photoshop filter plugins.
+                    </p>
+                </details>
+            </div>
         </section>
     );
 }
@@ -181,104 +229,19 @@ function Workflow() {
 export default function Main() {
     return (
         <main id="main">
-            <section className="wrap hero">
-                <div>
-                    <div className="eyebrow">
-                        <span className="dot" /> Free &amp; open source
-                    </div>
-                    <h1>
-                        From camera roll
-                        <br />
-                        <em>to printed page.</em>
-                    </h1>
-                    <p>
-                        Organize photos, develop RAW files and edit in layers, all in one gallery. See
-                        the{" "}
-                        <a id="show-design" href="#workflow">
-                            page design tools coming in v1
-                        </a>
-                        .
-                    </p>
-                    <DownloadButton />
-                </div>
-                <ContactSheet />
-            </section>
-            <Workflow />
-            <section id="cloud" className="cloud">
-                <div className="wrap cloud-inner">
-                    <div className="guest">
-                        <div className="folio">
-                            Alpine studies <span>03 / SELECTS</span>
-                        </div>
-                        <Photo name="ridge" />
-                        <Photo name="meadow" />
-                        <Photo name="boat" />
-                    </div>
-                    <div>
-                        <div className="eyebrow">Schist Cloud · Optional</div>
-                        <h2>Share the selects.</h2>
-                        <p>
-                            Send a client one link to a folder or bucket. They can browse previews
-                            without signing in. The gallery follows your changes, and you can stop
-                            sharing at any time.
-                        </p>
-                        <a className="button outline" href="https://cloud.schist.app">
-                            Open Schist Cloud ↗
-                        </a>
-                    </div>
-                </div>
-            </section>
-            <section className="wrap block support" id="formats">
-                <div>
-                    <div className="eyebrow">File support</div>
-                    <h2>Before you start.</h2>
-                    <p>
-                        Page design and the combined photo and layout gallery are part of the upcoming v1
-                        release. The current desktop download has a smaller toolset.
-                    </p>
-                    <a className="under" href={releases}>
-                        Read the release notes ↗
-                    </a>
-                </div>
-                <div>
-                    <details open>
-                        <summary>InDesign and page layouts</summary>
-                        <p>
-                            In the v1 preview, start a layout with New File → Design. Open and save IDML,
-                            or import supported parts of an INDD file and save a new IDML copy. Check
-                            fonts, linked artwork and text flow before printing. INDD export is
-                            unavailable.
-                        </p>
-                    </details>
-                    <details>
-                        <summary>Photoshop and RAW files</summary>
-                        <p>
-                            Work with PSD layers and masks, or develop supported camera RAW files. Some
-                            effects and complex layers can render differently. Keep your source files and
-                            check important edits in the destination app.
-                        </p>
-                    </details>
-                    <details>
-                        <summary>Desktop, browser and Cloud</summary>
-                        <p>
-                            Use the desktop app for watched folders and camera import. The browser editor
-                            has a smaller set of tools. Local editing works without a Cloud account.
-                            Guest links share previews of Cloud files, including future additions, and
-                            exclude subfolders.
-                        </p>
-                    </details>
-                    <details>
-                        <summary>Plugins and automation</summary>
-                        <p>
-                            Run supported Photoshop filter plugins on desktop or connect an agent to the
-                            editor through MCP. Plugin compatibility depends on the platform and the
-                            individual plugin.
-                        </p>
-                    </details>
-                </div>
+            <Hero />
+            <Library />
+            <Compare />
+            <Darkroom />
+            <Cloud />
+            <Support />
+            <section className="download">
+                <h2>Start with a folder.</h2>
+                <p>Schist is free and open source.</p>
+                <DownloadButton />
             </section>
             <Backers />
-            <script dangerouslySetInnerHTML={{ __html: demo }} />
+            <TourControls />
         </main>
     );
 }

@@ -11,3 +11,6 @@ The example collection uses these photographs under the [Unsplash License](https
 - [ridge](https://unsplash.com/photos/landscape-photo-of-mountain-range-during-golden-hour-pn_Pp9P8P2U)
 - [cabins](https://unsplash.com/photos/wooden-cabins-on-a-grassy-mountain-path-SMs35Rc8kDg)
 - [dusk](https://unsplash.com/photos/a-mountain-range-with-a-lake-in-the-foreground-LreI_84ansc)
+- [sunset](https://unsplash.com/photos/jagged-mountain-peaks-at-sunrise-with-dramatic-sky-MmVtauijlm4)
+
+The WebP files in `public/tour/` show this collection in the Schist desktop app. The before and after views show the same image (towers) with real adjustments made in Schist. The two photos in the comparison view are separate exposures (towers and sunset).

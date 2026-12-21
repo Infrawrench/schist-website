@@ -46,12 +46,14 @@ components/
   Header.tsx          Logo and navigation
   DownloadButton.tsx  Platform detection + latest-release lookup (inline JS)
   LinuxDownloadModal.tsx  Per-distro download options
-  Main.tsx            Photo collection, interactive workflow, Cloud and file support
+  Main.tsx            Library features, photo comparison, edits, Cloud and file support
+  Tour.tsx            Workspace tour, photo slider and shared preview dialog
   Backers.tsx         Live backer logos by tier and one-time backing link
   Footer.tsx          Attribution
   Icon.tsx            Shared app icon and favicon
 utils/minifiers.ts    cssMinify / jsMinify / svgDataURI template tags
 public/               Shared studio.css, app icons, fonts and photographs
+  tour/               Cropped Schist desktop captures from the sample library
 ```
 
 The shared layout lives in `public/studio.css`. See [photo credits](PHOTOS.md) for the example collection. Keep the two Schist icons in sync with `assets/logo/` in the desktop repository.
