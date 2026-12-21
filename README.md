@@ -1,6 +1,6 @@
 # schist-website
 
-The marketing site for [Schist](https://schist.app), the open source image editor.
+The marketing site for [Schist](https://schist.app), the open source photo gallery, editor and page layout app.
 
 The site is a single static page. React is used only as a build-time templating
 language: `build.ts` renders `HTMLDocument.tsx` to a string with
@@ -21,18 +21,18 @@ Cloudflare Workers serves `public/` as static assets on `schist.app`.
 
 ```sh
 bun install
-bun run dev
+make dev
 ```
 
-`bun run dev` builds `public/index.html` and then starts `wrangler dev`.
+`make dev` builds `public/index.html` and then starts `wrangler dev`.
 
 ## Scripts
 
 | Command | Description |
 | --- | --- |
-| `bun run build` | Render `HTMLDocument.tsx` to `public/index.html`. |
-| `bun run dev` | Build, then serve locally with `wrangler dev`. |
-| `bun run deploy` | Build, then publish to Cloudflare with `wrangler deploy`. |
+| `make build` | Render `HTMLDocument.tsx` to `public/index.html`. |
+| `make dev` | Build, then serve locally with `wrangler dev`. |
+| `make deploy` | Build, then publish to Cloudflare with `wrangler deploy`. |
 
 Note that `public/index.html` is generated and git-ignored, so a build must run
 before anything can serve the site.
@@ -43,18 +43,20 @@ before anything can serve the site.
 build.ts              Renders the document and writes public/index.html
 HTMLDocument.tsx      <html>: meta tags, root styles, page composition
 components/
-  Header.tsx          Logo, tagline, download button
+  Header.tsx          Logo and navigation
   DownloadButton.tsx  Platform detection + latest-release lookup (inline JS)
   LinuxDownloadModal.tsx  Per-distro download options
-  Main.tsx            Feature sections
+  Main.tsx            Photo collection, interactive workflow, Cloud and file support
   Backers.tsx         Live backer logos by tier and one-time backing link
   Footer.tsx          Attribution
-  Icon.tsx            Logo and favicon, inlined as data URIs
+  Icon.tsx            Shared app icon and favicon
 utils/minifiers.ts    cssMinify / jsMinify / svgDataURI template tags
-public/               Static assets (fonts, feature screenshots)
+public/               Shared studio.css, app icons, fonts and photographs
 ```
 
-Styles and scripts live next to the component that uses them, written as tagged
+The shared layout lives in `public/studio.css`. See [photo credits](PHOTOS.md) for the example collection. Keep the two Schist icons in sync with `assets/logo/` in the desktop repository.
+
+Component styles and scripts can also be written as tagged
 template literals so they are minified as the page is rendered:
 
 ```tsx

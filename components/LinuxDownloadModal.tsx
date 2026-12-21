@@ -7,7 +7,7 @@ const styleData = cssMinify`.linux-modal {
     border: 1px solid rgba(15, 23, 42, 0.12);
     border-radius: 14px;
     padding: 1.25rem;
-    color: inherit;
+    color: #14151b;
     background-color: #ffffff;
     box-shadow: 0 24px 60px -24px rgba(15, 23, 42, 0.55);
 }
@@ -177,6 +177,7 @@ const styleData = cssMinify`.linux-modal {
 @media (prefers-color-scheme: dark) {
     .linux-modal {
         border-color: rgba(148, 163, 184, 0.24);
+        color: #fff;
         background-color: #202329;
         box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.9);
     }
@@ -211,13 +212,7 @@ const styleData = cssMinify`.linux-modal {
     }
 }`;
 
-const downloadBase = "https://github.com/Infrawrench/schist/releases/download/v$/";
-
-/**
- * The Linux artifacts of a release, per architecture. `$` in a file name is swapped for the
- * release tag (without its leading `v`) by the data-replace-with-release-tag-no-v-then-unhide
- * handler in DownloadButton.
- */
+// Replace $ with the validated release version before revealing each file.
 const architectures = [
     {
         id: "x86_64",
@@ -253,17 +248,22 @@ export default function LinuxDownloadModal({ modalId }: { modalId: string }) {
             <dialog id={modalId} className="linux-modal" aria-labelledby={`${modalId}-title`}>
                 <div className="linux-modal__head">
                     <div>
-                        <h2 id={`${modalId}-title`} className="linux-modal__title">Download for Linux</h2>
-                        <p className="linux-modal__subtitle">Pick your architecture, then the packaging your distribution uses.</p>
+                        <h2 id={`${modalId}-title`} className="linux-modal__title">
+                            Download for Linux
+                        </h2>
+                        <p className="linux-modal__subtitle">
+                            Pick your architecture, then the packaging your distribution uses.
+                        </p>
                     </div>
 
                     {/* A dialog-method form closes the modal without any script of our own. */}
                     <form method="dialog" className="linux-modal__close-form">
-                        <button type="submit" className="linux-modal__close" aria-label="Close">&times;</button>
+                        <button type="submit" className="linux-modal__close" aria-label="Close">
+                            &times;
+                        </button>
                     </form>
                 </div>
 
-                {/* Kept outside the options list: the release tag handler rewrites that subtree's innerHTML. */}
                 <div className="linux-modal__arch">
                     {architectures.map((arch, i) => (
                         <Fragment key={arch.id}>
@@ -274,10 +274,7 @@ export default function LinuxDownloadModal({ modalId }: { modalId: string }) {
                                 className="linux-modal__arch-radio"
                                 defaultChecked={i === 0}
                             />
-                            <label
-                                htmlFor={`linux-arch-${arch.id}`}
-                                className="linux-modal__arch-label"
-                            >
+                            <label htmlFor={`linux-arch-${arch.id}`} className="linux-modal__arch-label">
                                 {arch.label}
                             </label>
                         </Fragment>
@@ -286,14 +283,18 @@ export default function LinuxDownloadModal({ modalId }: { modalId: string }) {
 
                 <p className="linux-modal__loading">Looking up the latest release&hellip;</p>
 
-                <div className="linux-modal__options" data-replace-with-release-tag-no-v-then-unhide="$">
-                    {architectures.map(arch => (
-                        <div className={`linux-modal__panel linux-modal__panel--${arch.id}`} key={arch.id}>
+                <div className="linux-modal__options">
+                    {architectures.map((arch) => (
+                        <div
+                            className={`linux-modal__panel linux-modal__panel--${arch.id}`}
+                            key={arch.id}
+                        >
                             <p className="linux-modal__panel-note">{arch.note}</p>
-                            {arch.options.map(option => (
+                            {arch.options.map((option) => (
                                 <a
                                     className="linux-modal__option"
-                                    href={downloadBase + option.file}
+                                    data-file={option.file}
+                                    href="https://github.com/Infrawrench/schist/releases"
                                     key={option.file}
                                 >
                                     <span className="linux-modal__option-name">{option.name}</span>
@@ -303,6 +304,9 @@ export default function LinuxDownloadModal({ modalId }: { modalId: string }) {
                         </div>
                     ))}
                 </div>
+                <p>
+                    <a href="https://github.com/Infrawrench/schist/releases">All releases on GitHub ↗</a>
+                </p>
             </dialog>
         </>
     );

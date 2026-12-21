@@ -1,54 +1,35 @@
-import { cssMinify } from "./utils/minifiers";
 import { Favicon } from "./components/Icon";
 import Header from "./components/Header";
 import Main from "./components/Main";
 import Footer from "./components/Footer";
 
-const rootStyles = cssMinify`
-    @font-face {
-        font-family: 'Roboto';
-        src: url('./Roboto.ttf') format('truetype');
-    }
-
-    * {
-        font-family: 'Roboto', sans-serif;
-    }
-
-    body {
-        margin-top: 0;
-        color: #000;
-        background-color: #fff;
-    }
-
-    @media (prefers-color-scheme: dark) {
-        body {
-            color: #fff;
-            background-color: #0e0e0e;
-        }
-    }
-`;
+const title = "Schist — Photo gallery, RAW editor and page design";
+const description =
+    "Organize your photos, develop RAW files, retouch with layers and lay out multi-page designs in one open source desktop app. Share selected galleries with Schist Cloud.";
 
 export default function HTMLDocument() {
     return (
-        <html>
+        <html lang="en">
             <head>
-                <meta name="description" content="Schist is a modern image editor that is free and open source." />
-                <meta name="keywords" content="image editor, free, open source, linux" />
-                <meta name="author" content="Schist" />
-                <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-                <meta name="robots" content="index, follow" />
                 <meta charSet="UTF-8" />
-                <meta property="og:title" content="Schist" />
-                <meta property="og:description" content="Schist is a modern image editor that is free and open source." />
-                <meta property="og:url" content="https://schist.app" />
+                <meta name="viewport" content="width=device-width, initial-scale=1" />
+                <title>{title}</title>
+                <meta name="description" content={description} />
+                <link rel="canonical" href="https://schist.app/" />
+                <meta property="og:title" content={title} />
+                <meta property="og:description" content={description} />
+                <meta property="og:url" content="https://schist.app/" />
                 <meta property="og:type" content="website" />
-                <meta property="og:locale" content="en_US" />
                 <meta property="og:site_name" content="Schist" />
-                <title>Schist</title>
+                <meta property="og:image" content="https://schist.app/schist-512.png" />
+                <meta name="theme-color" content="#101112" />
                 <Favicon />
-                <style dangerouslySetInnerHTML={{ __html: rootStyles }} />
+                <link rel="stylesheet" href="/studio.css" />
             </head>
             <body>
+                <a className="skip" href="#main">
+                    Skip to content
+                </a>
                 <Header />
                 <Main />
                 <Footer />

@@ -1,29 +1,12 @@
-import { cssMinify } from "../utils/minifiers";
-
-const footerStyles = cssMinify`
-    footer {
-        padding: 4rem 1.5rem 2rem;
-        text-align: center;
-        font-size: 0.9rem;
-        opacity: 0.75;
-    }
-
-    footer a {
-        color: inherit;
-    }
-`;
-
+import { Logo } from "./Icon";
 export default function Footer() {
     return (
-        <>
-            <style dangerouslySetInnerHTML={{ __html: footerStyles }} />
-
-            <footer>
-                <p>
-                    Proudly built by{" "}
-                    <a href="https://infrawrench.com" target="_blank" rel="noopener noreferrer">Infrawrench</a>.
-                </p>
-            </footer>
-        </>
+        <footer className="wrap">
+            <Logo />
+            <a href="https://infrawrench.com">Built by Infrawrench</a>
+            <a href="https://github.com/Infrawrench/schist">Source code ↗</a>
+            <a href="https://github.com/Infrawrench/schist/issues">Report an issue ↗</a>
+            <a href="https://backers.schist.app">Back Schist ↗</a>
+        </footer>
     );
 }
